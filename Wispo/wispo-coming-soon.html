@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wispo — Personal & Social Wishlist (Coming Soon)</title>
+  <meta name="description" content="Wispo lets you save product links, keep private lists, and share public lists to inspire others. Coming soon." />
+  <meta property="og:title" content="Wispo — Personal & Social Wishlist (Coming Soon)" />
+  <meta property="og:description" content="Save your wishes. Share your inspiration. Discover new ideas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/7B61FF/ffffff&text=Wispo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#7B61FF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #7B61FF;
+      --accent-2: #5A42CC;
+      --bg: #ffffff;
+      --fg: #111827;
+      --muted: #6B7280;
+      --ring: rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+    header, footer {
+      border-bottom: 1px solid #e5e7eb;
+    }
+    footer { border-bottom: 0; border-top: 1px solid #e5e7eb; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+    }
+    .hero {
+      display: grid;
+      place-items: center;
+      padding: 56px 20px 72px;
+      position: relative;
+      isolation: isolate;
+    }
+    .blob {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(123,97,255,0.28), rgba(123,97,255,0));
+      filter: blur(20px);
+      top: -160px;
+      right: -120px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: 1.05;
+      margin: 0 0 12px 0;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    h1 .accent { color: var(--accent); }
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2.4vw, 20px);
+      max-width: 60ch;
+    }
+    .cta {
+      margin-top: 28px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .input {
+      height: 44px;
+      padding: 0 14px 0 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      min-width: 280px;
+      outline: none;
+      box-shadow: 0 0 0 4px transparent;
+      transition: box-shadow .15s ease, border-color .15s ease;
+    }
+    .input:focus { border-color: #d1d5db; box-shadow: 0 0 0 4px var(--ring); }
+    .button {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .05s ease, background .15s ease;
+    }
+    .button:hover { background: var(--accent-2); }
+    .button:active { transform: translateY(1px); }
+    .card {
+      margin-top: 40px;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+      max-width: 920px;
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .list {
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .list .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .badge {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .badge.private { background: #fef2f2; color: #991b1b; }
+    .bar {
+      height: 6px; border-radius: 999px; opacity: .25; margin-top: 10px;
+    }
+    footer .container {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .muted { color: #6b7280; font-size: 14px; }
+    form small { color: #6b7280; display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="container">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">W</div>
+          Wispo
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="container" style="text-align:center;">
+          <h1>Your Personal & Social <span class="accent">Wishlist</span></h1>
+          <p class="lead">
+            Save product links, keep private lists for yourself, and publish public lists to inspire others.
+            Wispo makes collecting – and discovering – wishes effortless.
+          </p>
+
+          <form class="cta" onsubmit="openWaitlist(event)">
+            <input class="input" type="email" placeholder="your@email.com" id="email" required />
+            <button class="button" type="submit">Join Waitlist →</button>
+            <small>By joining, you agree to receive occasional emails about Wispo. No spam.</small>
+          </form>
+
+          <div class="card" aria-label="Preview of lists">
+            <div class="grid">
+              <div class="list">
+                <div class="row">
+                  <strong>Home Setup</strong>
+                  <span class="badge">Public</span>
+                </div>
+                <div class="bar" style="background: #7B61FF;"></div>
+              </div>
+              <div class="list">
+                <div class="row">
+                  <strong>Gifts for Me</strong>
+                  <span class="badge private">Private</span>
+                </div>
+                <div class="bar" style="background: #10B981;"></div>
+              </div>
+              <div class="list">
+                <div class="row">
+                  <strong>Tech Wishlist</strong>
+                  <span class="badge">Public</span>
+                </div>
+                <div class="bar" style="background: #F59E0B;"></div>
+              </div>
+              <div class="list">
+                <div class="row">
+                  <strong>Style</strong>
+                  <span class="badge private">Private</span>
+                </div>
+                <div class="bar" style="background: #EF4444;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">W</div>
+          Wispo
+        </div>
+        <div class="muted">© 2025 Wispo. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function openWaitlist(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      // TODO: Skift linket herunder til din rigtige Tally/Google Form URL
+      // Eksempel (Tally med prefill): https://tally.so/r/xxxxxx?email=
+      const WAITLIST_URL = "#"; // <— ret dette, når du har en formular
+      if (WAITLIST_URL === "#" ) {
+        alert("Tak! (Når din venteliste er klar, sætter vi linket ind her.)");
+        return;
+      }
+      const url = WAITLIST_URL + encodeURIComponent(email);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
